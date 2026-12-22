@@ -1,14 +1,21 @@
 # NEXUS: Intelligent Knowledge Retrieval Assistant
 
-A RAG system built step by step to answer questions from my own documents.
+A retrieval system for asking questions of my own PDF notes, built from the ground up to understand each part of RAG (Retrieval-Augmented Generation).
 
-## Status (in progress)
-- [x] PDF text extraction with page and file tracking
-- [x] Chunking with overlap, cut at word boundaries
-- [x] Semantic search (in memory)
-- [ ] Vector database (ChromaDB)
-- [ ] Retrieval evaluation, hybrid search, reranking
-- [ ] Answer generation and Streamlit app
+## What works today
+- **PDF ingestion:** page-by-page text extraction, footer cleaning, file and page tracking
+- **Chunking:** 500-character chunks with 100 overlap, cut at word boundaries
+- **Semantic search:** `all-MiniLM-L6-v2` embeddings and cosine similarity, returning the top 3 passages with their sources
+
+Tested on a 44-page Android lab manual (107 chunks).
+
+## Results so far
+| Question | Top similarity |
+|---|---|
+| How do I launch an emulator? (in the notes) | 0.736 |
+| How do I cook ugali? (not in the notes) | 0.099 |
+
+Search returns results even when nothing is relevant. Two queries are too few to set a cut-off.
 
 ## Run it (Windows, Python 3.12)
 ```powershell
@@ -19,8 +26,9 @@ python src\search.py "path\to\file.pdf" "your question"
 ```
 
 ## What I learned
-- (your own words: overlap trade-off, the Python version problem)
+- With no overlap, ideas get split between chunks; with too much, results repeat.
+- My machine only had Python 3.15, so I set up 3.12 alongside it in a virtual environment.
+- Semantic search can match meaning even when the wording differs.
 
-## Experiment 1: relevant vs. unrelated questions
-Top similarity was 0.736 for an emulator question and 0.099 for a cooking question.
-Search returns results even when nothing is relevant. Two queries are too few to set a cut-off.
+## Roadmap
+ChromaDB storage → retrieval evaluation → hybrid search and reranking → answer generation → Streamlit app
