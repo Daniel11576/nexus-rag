@@ -1,3 +1,5 @@
+import sys
+from hybrid import hybrid_pages
 import json
 from vector_store import model, collection
 
@@ -12,6 +14,8 @@ for t in tests:
     r = collection.query(
         query_embeddings=[model.encode(t["question"]).tolist()], n_results=K)
     pages = [m["page"] for m in r["metadatas"][0]]
+    if "hybrid" in sys.argv:
+        pages = hybrid_pages(t["question"], K)
     expected = t.get("pages", [t.get("page")])
     rank = next((i for i, p in enumerate(pages, 1) if p in expected), 0)
     if rank:
