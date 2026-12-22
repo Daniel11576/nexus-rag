@@ -33,3 +33,11 @@ python src\search.py "path\to\file.pdf" "your question"
 
 ## Roadmap
 retrieval evaluation → hybrid search and reranking → answer generation → Streamlit app
+
+## Retrieval evaluation (baseline)
+| Metric | Score |
+|---|---|
+| Hit rate@3 | 1.00 |
+| MRR@3 | 0.77 |
+
+Based on only 5 hand-labelled questions, so treat these as preliminary.
