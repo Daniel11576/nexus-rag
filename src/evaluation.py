@@ -12,11 +12,11 @@ for t in tests:
     r = collection.query(
         query_embeddings=[model.encode(t["question"]).tolist()], n_results=K)
     pages = [m["page"] for m in r["metadatas"][0]]
-    rank = pages.index(t["page"]) + 1 if t["page"] in pages else 0
+    expected = t.get("pages", [t.get("page")])
+    rank = next((i for i, p in enumerate(pages, 1) if p in expected), 0)
     if rank:
         hits += 1
         total_rr += 1 / rank
-    print(f"rank {rank} | expected {t['page']}, got {pages} | {t['question']}")
-
+    print(f"rank {rank} | expected {expected}, got {pages} | {t['question']}")
 print(f"\nHit rate@{K}: {hits / len(tests):.2f}")
 print(f"MRR@{K}: {total_rr / len(tests):.2f}")

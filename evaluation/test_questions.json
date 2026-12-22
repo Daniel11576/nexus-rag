@@ -18,5 +18,62 @@
     {
         "question": "What is a DVM?",
         "page": 28
+    },
+    {
+        "question": "Describe what an activity is?",
+        "pages": [
+            24,
+            1
+        ]
+    },
+    {
+        "question": "List the components of an Android app?",
+        "pages": [
+            23,
+            1
+        ]
+    },
+    {
+        "question": "Describe what an APK file is?",
+        "page": 27
+    },
+    {
+        "question": "What is an AndroidManifest.xml?",
+        "page": 29
+    },
+    {
+        "question": "List the elements of an AndroidManifest.xml?",
+        "page": 30
+    },
+    {
+        "question": "What is an Android R.java file?",
+        "pages": [
+            25,
+            31
+        ]
+    },
+    {
+        "question": "what is getSupportActionBar()?",
+        "page": 34
+    },
+    {
+        "question": "what is setFlags()?",
+        "page": 34
+    },
+    {
+        "question": "Explain what screenOrientation is?",
+        "page": 38
+    },
+    {
+        "question": "Explain the Android Core Building Blocks?",
+        "page": 1
+    },
+    {
+        "question": "Describe what an Android Emulator is?",
+        "page": 3
+    },
+    {
+        "question": "Explain how to run an Android app in the emulator?",
+        "page": 4
     }
 ]
