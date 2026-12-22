@@ -6,6 +6,7 @@ A retrieval system for asking questions of my own PDF notes, built from the grou
 - **PDF ingestion:** page-by-page text extraction, footer cleaning, file and page tracking
 - **Chunking:** 500-character chunks with 100 overlap, cut at word boundaries
 - **Semantic search:** `all-MiniLM-L6-v2` embeddings and cosine similarity, returning the top 3 passages with their sources
+- **Vector storage:** embeddings persisted in ChromaDB, so searches don't re-read the PDF
 
 Tested on a 44-page Android lab manual (107 chunks).
 
@@ -31,4 +32,4 @@ python src\search.py "path\to\file.pdf" "your question"
 - Semantic search can match meaning even when the wording differs.
 
 ## Roadmap
-ChromaDB storage → retrieval evaluation → hybrid search and reranking → answer generation → Streamlit app
+retrieval evaluation → hybrid search and reranking → answer generation → Streamlit app
