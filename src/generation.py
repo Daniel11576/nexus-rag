@@ -40,6 +40,7 @@ Context:
 
 Question: {question}"""
 
-    return ask_llm(prompt)
+    sources = [(meta[c]["page"], texts[c]) for c in top]
+    return ask_llm(prompt), sources
 if __name__ == "__main__":
     print(answer(sys.argv[1]))

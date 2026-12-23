@@ -46,3 +46,4 @@ Tested on 17 hand-labelled questions.
 Reranking recovered the question hybrid search lost, but moved one other from rank 1 to 3.
 These 17 questions also guided my choice of method, so scores on new questions may be lower.
 
+![NEXUS answering a question](screenshots/app.png)

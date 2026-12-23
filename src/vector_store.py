@@ -3,6 +3,7 @@ import chromadb
 from sentence_transformers import SentenceTransformer
 from ingestion import extract_pages
 from chunking import chunk_pages
+from pathlib import Path
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
 client = chromadb.PersistentClient(path="data/chroma")
@@ -11,6 +12,9 @@ collection = client.get_or_create_collection(
 
 def index_pdf(path):
     chunks = chunk_pages(extract_pages(path))
+    if not chunks:
+        raise ValueError("No text found. Is this a scanned PDF?")
+    collection.delete(where={"source": Path(path).name})
     texts = [c["text"] for c in chunks]
     collection.upsert(
         ids=[f"{c['source']}-{i}" for i, c in enumerate(chunks)],
