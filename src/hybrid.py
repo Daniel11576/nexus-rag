@@ -15,11 +15,13 @@ def load():
     meta.update(zip(ids, data["metadatas"]))
     texts.clear()
     texts.update(zip(ids, data["documents"]))
-    bm25 = BM25Okapi([tokenize(d) for d in data["documents"]])
+    bm25 = BM25Okapi([tokenize(d) for d in data["documents"]]) if ids else None
 
 load()
 
 def hybrid_ids(question, k=3):
+    if not ids:
+        return []
     by_vector = collection.query(
         query_embeddings=[model.encode(question).tolist()], n_results=20)["ids"][0]
     scores = bm25.get_scores(tokenize(question))
