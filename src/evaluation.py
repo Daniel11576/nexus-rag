@@ -2,6 +2,7 @@ import sys
 from hybrid import hybrid_pages
 import json
 from vector_store import model, collection
+from reranking import rerank_pages
 
 K = 3
 
@@ -17,6 +18,8 @@ for t in tests:
     if "hybrid" in sys.argv:
         pages = hybrid_pages(t["question"], K)
     expected = t.get("pages", [t.get("page")])
+    if "rerank" in sys.argv:
+        pages = rerank_pages(t["question"], K)
     rank = next((i for i, p in enumerate(pages, 1) if p in expected), 0)
     if rank:
         hits += 1

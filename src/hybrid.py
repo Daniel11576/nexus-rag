@@ -11,7 +11,9 @@ def tokenize(text):
 
 bm25 = BM25Okapi([tokenize(d) for d in data["documents"]])
 
-def hybrid_pages(question, k=3):
+texts = dict(zip(ids, data["documents"]))
+
+def hybrid_ids(question, k=3):
     by_vector = collection.query(
         query_embeddings=[model.encode(question).tolist()], n_results=20)["ids"][0]
     scores = bm25.get_scores(tokenize(question))
@@ -22,5 +24,7 @@ def hybrid_pages(question, k=3):
     for ranking in (by_vector, by_words):
         for rank, chunk_id in enumerate(ranking, 1):
             fused[chunk_id] = fused.get(chunk_id, 0) + 1 / (60 + rank)
-    best = sorted(fused, key=fused.get, reverse=True)[:k]
-    return [meta[c]["page"] for c in best]
+    return sorted(fused, key=fused.get, reverse=True)[:k]
+
+def hybrid_pages(question, k=3):
+    return [meta[c]["page"] for c in hybrid_ids(question, k)]

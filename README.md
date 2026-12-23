@@ -32,7 +32,7 @@ python src\search.py "path\to\file.pdf" "your question"
 - Semantic search can match meaning even when the wording differs.
 
 ## Roadmap
-reranking → answer generation → Streamlit app
+answer generation → Streamlit app
 
 ## Retrieval evaluation
 Tested on 17 hand-labelled questions.
@@ -41,7 +41,8 @@ Tested on 17 hand-labelled questions.
 |---|---|---|
 | Vector only | 0.94 | 0.84 |
 | Hybrid (BM25 + vector) | 0.94 | 0.88 |
+| Hybrid + reranking | 1.00 | 0.93 |
 
-Hybrid search fixed a miss on `setFlags()` but lost "How do I Install Android?".
-The test set is small, and two labels were corrected after the first run.
+Reranking recovered the question hybrid search lost, but moved one other from rank 1 to 3.
+These 17 questions also guided my choice of method, so scores on new questions may be lower.
 
