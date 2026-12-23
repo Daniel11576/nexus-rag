@@ -2,16 +2,22 @@ import re
 from rank_bm25 import BM25Okapi
 from vector_store import model, collection
 
-data = collection.get(include=["documents", "metadatas"])
-ids = data["ids"]
-meta = dict(zip(ids, data["metadatas"]))
-
 def tokenize(text):
     return re.findall(r"\w+", text.lower())
 
-bm25 = BM25Okapi([tokenize(d) for d in data["documents"]])
+meta, texts = {}, {}
 
-texts = dict(zip(ids, data["documents"]))
+def load():
+    global ids, bm25
+    data = collection.get(include=["documents", "metadatas"])
+    ids = data["ids"]
+    meta.clear()
+    meta.update(zip(ids, data["metadatas"]))
+    texts.clear()
+    texts.update(zip(ids, data["documents"]))
+    bm25 = BM25Okapi([tokenize(d) for d in data["documents"]])
+
+load()
 
 def hybrid_ids(question, k=3):
     by_vector = collection.query(

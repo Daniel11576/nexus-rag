@@ -23,7 +23,7 @@ def ask_llm(prompt):
                 print(f"{model_name} is busy, retrying...")
                 time.sleep(2 ** attempt)
     return "The model is unavailable right now. Please try again later."
-def answer(question, k=3):
+def answer(question, k=6):
     candidates = hybrid_ids(question, 20)
     scores = reranker.predict([(question, texts[c]) for c in candidates])
     top = [c for _, c in sorted(zip(scores, candidates), reverse=True)[:k]]
@@ -34,6 +34,7 @@ def answer(question, k=3):
     prompt = f"""Answer using only the context below.
 Cite the page number for each point.
 If the context does not contain the answer, say "That is not in your documents."
+If the context only partly answers the question, say what is missing. Never state a total unless the context shows it or all its parts.
 
 Context:
 {context}
