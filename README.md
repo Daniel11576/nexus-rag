@@ -9,6 +9,7 @@ A retrieval system for asking questions of my own PDF notes, built from the grou
 - **Vector storage:** embeddings persisted in ChromaDB, so searches don't re-read the PDF
 
 Tested on a 44-page Android lab manual (107 chunks).
+- **Web app:** upload a PDF, ask questions and inspect the retrieved passages
 
 ## Results so far
 | Question | Top similarity |
